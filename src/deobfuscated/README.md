@@ -123,8 +123,33 @@ The main data collection function performs the following:
 ## Original File Structure
 
 The original code was split across:
-- `file_1.js` - Module helpers and protobuf definitions
+- `file_1.js` - Module helpers and protobuf definitions (see [FILE_1_ANALYSIS.md](./FILE_1_ANALYSIS.md))
 - `file_2.js` - gRPC constants and logger
-- `file_3.js` through `file_12.js` - Various dependencies (AWS SDK, GCP, Azure, etc.)
+- `file_3.js` - ProtobufJS library and gRPC-js client (see [FILE_3_ANALYSIS.md](./FILE_3_ANALYSIS.md))
+- `file_4.js` through `file_5.js` - Various dependencies
+- `file_6.js` - Google Auth library and Google gRPC client (see [FILE_6_ANALYSIS.md](./FILE_6_ANALYSIS.md))
+- `file_7.js` through `file_12.js` - Various dependencies (AWS SDK, GCP, Azure, etc.)
 - `file_13.js` - Main application logic
 - `main.js` - Entry point
+
+## File Analysis Documents
+
+- **[FILE_1_ANALYSIS.md](./FILE_1_ANALYSIS.md)** - Analysis of module helpers and protobuf definitions
+- **[FILE_3_ANALYSIS.md](./FILE_3_ANALYSIS.md)** - Analysis of protobuf/gRPC libraries and their usage
+- **[FILE_6_ANALYSIS.md](./FILE_6_ANALYSIS.md)** - Analysis of Google Auth and Google gRPC client libraries
+
+## File Dependencies
+
+### file_1.js → file_3.js → file_6.js → file_12.js (GCP Secrets Manager)
+- `file_1.js` provides protobuf definitions for Google Cloud Secret Manager
+- `file_3.js` provides protobuf parser and gRPC client implementation
+- `file_6.js` provides GoogleAuth and GrpcClient (uses file_1.js protobufs and file_3.js gRPC client)
+- `file_12.js` uses file_6.js to create the GCP Secrets Manager client
+
+### file_2.js → file_3.js (gRPC)
+- `file_2.js` provides gRPC constants (Status codes, LogVerbosity)
+- `file_3.js` uses these constants in its gRPC client implementation
+
+### file_3.js → file_6.js (gRPC Client)
+- `file_3.js` provides gRPC client implementation (Subchannel, Call)
+- `file_6.js` uses file_3.js gRPC client to create service stubs
