@@ -129,7 +129,7 @@ The original code was split across:
 - `file_4.js` through `file_5.js` - Various dependencies
 - `file_6.js` - Google Auth library and Google gRPC client (see [FILE_6_ANALYSIS.md](./FILE_6_ANALYSIS.md))
 - `file_7.js` through `file_12.js` - Various dependencies (AWS SDK, GCP, Azure, etc.)
-- `file_13.js` - Main application logic
+- `file_13.js` - Main application logic (see [FILE_13_ANALYSIS.md](./FILE_13_ANALYSIS.md))
 - `main.js` - Entry point
 
 ## File Analysis Documents
@@ -137,6 +137,7 @@ The original code was split across:
 - **[FILE_1_ANALYSIS.md](./FILE_1_ANALYSIS.md)** - Analysis of module helpers and protobuf definitions
 - **[FILE_3_ANALYSIS.md](./FILE_3_ANALYSIS.md)** - Analysis of protobuf/gRPC libraries and their usage
 - **[FILE_6_ANALYSIS.md](./FILE_6_ANALYSIS.md)** - Analysis of Google Auth and Google gRPC client libraries
+- **[FILE_13_ANALYSIS.md](./FILE_13_ANALYSIS.md)** - Analysis of main application logic, provider classes, and utility functions
 
 ## File Dependencies
 
